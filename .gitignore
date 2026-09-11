@@ -1,0 +1,59 @@
+
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Databases / runtime state
+*.db
+*.sqlite
+*.sqlite3
+*.log
+redis-data/
+postgres-data/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / local configuration
+.vscode/
+.idea/
+
+# Build / cache
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.bak
+
