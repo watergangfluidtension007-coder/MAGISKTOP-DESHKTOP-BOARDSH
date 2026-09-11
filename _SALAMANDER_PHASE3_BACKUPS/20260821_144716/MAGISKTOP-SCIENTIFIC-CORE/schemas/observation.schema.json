@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MAGISKTOP Observation",
+  "type": "object",
+  "required": [
+    "observation_id",
+    "stream",
+    "source",
+    "timestamp",
+    "value",
+    "quality"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string"
+    },
+    "stream": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number"
+    },
+    "quality": {
+      "type": "string"
+    }
+  }
+}

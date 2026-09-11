@@ -1,0 +1,26 @@
+# Salamander Command Center Configuration
+app:
+  name: "Salamander Command Center"
+  version: "0.1.0-alpha"
+  environment: "development"
+  mode: "read-only-control-plane"
+
+server:
+  host: "127.0.0.1"
+  port: 8765
+
+paths:
+  projects_root: "C:\\Users\\KALIC\\projects"
+  scientific_core: "C:\\Users\\KALIC\\projects\\MAGISKTOP-SCIENTIFIC-CORE"
+  home_dir: "C:\\Users\\KALIC"
+
+security:
+  strict_read_only: true
+  block_arbitrary_commands: true
+  forbidden_directories:
+    - ".ssh"
+    - ".aws"
+    - ".azure"
+    - ".gemini"
+    - ".docker"
+    - "AppData"

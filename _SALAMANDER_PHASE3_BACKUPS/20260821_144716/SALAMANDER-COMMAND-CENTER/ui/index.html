@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salamander Command Center // Control Plane</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Console Header -->
+  <header class="console-header">
+    <div class="brand-section">
+      <div class="brand-logo">SCC</div>
+      <div>
+        <h1 class="brand-title">SALAMANDER COMMAND CENTER</h1>
+        <div class="brand-subtitle">MASTER OPERATIONAL CONTROL PLANE // V0.2.0-PHASE2</div>
+      </div>
+    </div>
+    
+    <div class="system-status-pills">
+      <div class="status-pill">
+        <span class="status-dot" id="hdr-system-dot"></span>
+        <span id="hdr-system-label">SYSTEM: ONLINE</span>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot" id="hdr-sci-dot"></span>
+        <span id="hdr-sci-label">SCIENTIFIC CORE: ONLINE</span>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot" id="hdr-node-dot"></span>
+        <span id="hdr-node-label">NODE: MISANTHROPE ONLINE</span>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot" id="hdr-docker-dot"></span>
+        <span id="hdr-docker-label">DOCKER: OFFLINE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary Navigation -->
+  <nav class="console-nav">
+    <button class="nav-tab active" data-tab="tab-command">COMMAND</button>
+    <button class="nav-tab" data-tab="tab-jobs">JOBS</button>
+    <button class="nav-tab" data-tab="tab-nodes">NODES</button>
+    <button class="nav-tab" data-tab="tab-systems">SYSTEMS</button>
+    <button class="nav-tab" data-tab="tab-projects">PROJECTS</button>
+    <button class="nav-tab" data-tab="tab-science">SCIENCE</button>
+    <button class="nav-tab" data-tab="tab-discovery">DISCOVERY</button>
+    <button class="nav-tab" data-tab="tab-sensors">SENSORS</button>
+    <button class="nav-tab" data-tab="tab-pipelines">PIPELINES</button>
+    <button class="nav-tab" data-tab="tab-events">EVENTS</button>
+    <button class="nav-tab" data-tab="tab-correlation">CORRELATION</button>
+    <button class="nav-tab" data-tab="tab-history">HISTORY</button>
+  </nav>
+
+  <!-- Console Body -->
+  <main class="console-body">
+    
+    <!-- TAB: COMMAND (Home Overview & Quick Allowlisted Actions) -->
+    <section id="tab-command" class="tab-pane active">
+      <div class="dashboard-grid">
+        
+        <!-- Top Status Matrix -->
+        <div class="card col-3">
+          <div class="card-title">SYSTEM <span class="card-title-badge" id="host-name-badge">HOST</span></div>
+          <div class="status-row">
+            <span class="status-indicator"><span class="status-dot" id="ov-sys-dot"></span> Status</span>
+            <strong id="ov-sys-status">Online</strong>
+          </div>
+          <div class="status-row">
+            <span>CPU Usage</span>
+            <span id="ov-cpu-val">0%</span>
+          </div>
+          <div class="gauge-bar-container"><div class="gauge-bar" id="ov-cpu-bar" style="width: 0%;"></div></div>
+          <div class="status-row" style="margin-top: 8px;">
+            <span>Memory Usage</span>
+            <span id="ov-mem-val">0%</span>
+          </div>
+          <div class="gauge-bar-container"><div class="gauge-bar" id="ov-mem-bar" style="width: 0%; background: var(--color-purple);"></div></div>
+        </div>
+
+        <div class="card col-3">
+          <div class="card-title">SCIENTIFIC CORE <span class="card-title-badge">DATA PLANE</span></div>
+          <div class="status-row">
+            <span class="status-indicator"><span class="status-dot" id="ov-sci-dot"></span> Status</span>
+            <strong id="ov-sci-status">Online</strong>
+          </div>
+          <div class="status-row">
+            <span>Raw Observations</span>
+            <strong id="ov-sci-raw">0</strong>
+          </div>
+          <div class="status-row">
+            <span>Processed Items</span>
+            <strong id="ov-sci-proc">0</strong>
+          </div>
+          <div class="status-row">
+            <span>Quarantine</span>
+            <strong id="ov-sci-quar">0</strong>
+          </div>
+        </div>
+
+        <div class="card col-3">
+          <div class="card-title">PROJECTS <span class="card-title-badge">ECOSYSTEM</span></div>
+          <div class="metric-big" id="ov-proj-count">0</div>
+          <div class="metric-label">Discovered Projects</div>
+          <div class="status-row" style="margin-top: 12px;">
+            <span>Scientific Planes</span>
+            <strong id="ov-proj-sci">1</strong>
+          </div>
+          <div class="status-row">
+            <span>Control Planes</span>
+            <strong id="ov-proj-ctrl">1</strong>
+          </div>
+          <div class="status-row">
+            <span>Applications</span>
+            <strong id="ov-proj-app">1</strong>
+          </div>
+        </div>
+
+        <div class="card col-3">
+          <div class="card-title">COLLECTORS & PIPELINES</div>
+          <div class="status-row">
+            <span class="status-indicator"><span class="status-dot"></span> Collectors Healthy</span>
+            <strong id="ov-coll-healthy">4</strong>
+          </div>
+          <div class="status-row">
+            <span class="status-indicator"><span class="status-dot warning"></span> Collectors Degraded</span>
+            <strong id="ov-coll-degraded">0</strong>
+          </div>
+          <div class="status-row">
+            <span class="status-indicator"><span class="status-dot"></span> Pipelines Running</span>
+            <strong id="ov-pipe-running">3</strong>
+          </div>
+          <div class="status-row">
+            <span class="status-indicator"><span class="status-dot error"></span> Pipelines Failed</span>
+            <strong id="ov-pipe-failed">0</strong>
+          </div>
+        </div>
+
+        <!-- Safe Allowlisted Command Execution Bar -->
+        <div class="card col-12">
+          <div class="card-title">ALLOWLISTED COMMAND CONTROL CONSOLE <span class="card-title-badge">SAFETY: STRICT ALLOWLIST</span></div>
+          <p style="font-size: 0.8rem; color: var(--text-subtle); margin-bottom: 12px;">
+            Only explicit allowlisted telemetry and diagnostic routines can be dispatched. Shell execution is strictly prohibited.
+          </p>
+          <div class="command-palette">
+            <button class="btn-command" onclick="runCommand('system.health')">system.health</button>
+            <button class="btn-command" onclick="runCommand('project.health')">project.health</button>
+            <button class="btn-command" onclick="runCommand('collector.status')">collector.status</button>
+            <button class="btn-command" onclick="runCommand('pipeline.status')">pipeline.status</button>
+            <button class="btn-command" onclick="runCommand('discovery.status')">discovery.status</button>
+            <button class="btn-command" onclick="runCommand('docker.status')">docker.status</button>
+            <button class="btn-command" onclick="runCommand('diagnostics.run')">diagnostics.run</button>
+            <button class="btn-command" onclick="runCommand('ecosystem.scan')">ecosystem.scan</button>
+          </div>
+          <div class="terminal-box" id="command-terminal">> Salamander Command Center Control Plane Ready. Click a command above to dispatch.</div>
+        </div>
+
+        <!-- Recent Activity Feed -->
+        <div class="card col-8">
+          <div class="card-title">RECENT OPERATIONAL EVENTS <span class="card-title-badge" id="events-count-badge">PERSISTED STREAM</span></div>
+          <div class="event-feed" id="ov-events-feed"></div>
+        </div>
+
+        <!-- Discoveries Highlight -->
+        <div class="card col-4">
+          <div class="card-title">RECENT DISCOVERIES <span class="card-title-badge" id="ov-disc-badge">2 VERIFIED</span></div>
+          <div id="ov-discoveries-list"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB: JOBS -->
+    <section id="tab-jobs" class="tab-pane">
+      <div class="dashboard-grid">
+        <div class="card col-12">
+          <div class="card-title">REGISTERED OPERATIONAL JOBS</div>
+          <div id="jobs-catalog-container"></div>
+        </div>
+        <div class="card col-12">
+          <div class="card-title">JOB RUN HISTORY (SQLite Store)</div>
+          <div id="job-runs-table-container">
+            <table class="console-table">
+              <thead>
+                <tr>
+                  <th>Run ID</th>
+                  <th>Job ID</th>
+                  <th>Started At</th>
+                  <th>Status</th>
+                  <th>Duration</th>
+                  <th>Records</th>
+                  <th>Correlation ID</th>
+                </tr>
+              </thead>
+              <tbody id="job-runs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: NODES -->
+    <section id="tab-nodes" class="tab-pane">
+      <div class="dashboard-grid">
+        <div class="card col-12">
+          <div class="card-title">REMOTE SCIENTIFIC TELEMETRY NODE // kalicohms@Misanthrope</div>
+          <div id="nodes-detailed-view"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SYSTEMS -->
+    <section id="tab-systems" class="tab-pane">
+      <div class="dashboard-grid">
+        <div class="card col-6">
+          <div class="card-title">LOCAL HOST INFRASTRUCTURE</div>
+          <div id="sys-details-box" style="font-family: var(--font-mono); font-size: 0.85rem;"></div>
+        </div>
+        <div class="card col-6">
+          <div class="card-title">CONTAINER & VIRTUALIZATION ENGINE</div>
+          <div id="docker-details-box" style="font-family: var(--font-mono); font-size: 0.85rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: PROJECTS -->
+    <section id="tab-projects" class="tab-pane">
+      <div class="card col-12">
+        <div class="card-title">
+          <span>PROJECT REGISTRY // C:\Users\KALIC\projects</span>
+          <button class="btn-command" onclick="refreshProjects()">Rescan Ecosystem</button>
+        </div>
+        <div id="projects-table-container">
+          <table class="console-table">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Classification</th>
+                <th>Role</th>
+                <th>Language / Tech</th>
+                <th>Git Repo</th>
+                <th>Health</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody id="projects-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SCIENCE -->
+    <section id="tab-science" class="tab-pane">
+      <div class="dashboard-grid">
+        <div class="card col-12">
+          <div class="card-title">MAGISKTOP SCIENTIFIC CORE // DATA PLANE & INTEGRATION SUMMARY</div>
+          <div id="science-partitions-box"></div>
+        </div>
+        <div class="card col-6">
+          <div class="card-title">DATA COLLECTORS</div>
+          <div id="science-collectors-list"></div>
+        </div>
+        <div class="card col-6">
+          <div class="card-title">PROCESSING PIPELINES</div>
+          <div id="science-pipelines-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: DISCOVERY -->
+    <section id="tab-discovery" class="tab-pane">
+      <div class="card col-12">
+        <div class="card-title">SCIENTIFIC DISCOVERIES & PROVENANCE AUDIT TRACE</div>
+        <div id="discovery-provenance-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB: SENSORS -->
+    <section id="tab-sensors" class="tab-pane">
+      <div class="dashboard-grid">
+        <div class="card col-4">
+          <div class="card-title">SPACE WEATHER TELEMETRY</div>
+          <div class="status-row"><span>Planetary K-Index</span><strong>Kp = 2.3 (Quiet)</strong></div>
+          <div class="status-row"><span>Solar Wind Speed</span><strong>420 km/s</strong></div>
+          <div class="status-row"><span>Geomagnetic Storm Status</span><span class="badge badge-info">G0 (NONE)</span></div>
+        </div>
+        <div class="card col-4">
+          <div class="card-title">ATMOSPHERIC WEATHER</div>
+          <div class="status-row"><span>Barometric Pressure</span><strong>1014.2 hPa</strong></div>
+          <div class="status-row"><span>Precipitation Probability</span><strong>15%</strong></div>
+          <div class="status-row"><span>Sensor Ingest Rate</span><strong>1.0 Hz</strong></div>
+        </div>
+        <div class="card col-4">
+          <div class="card-title">OCEANIC BUOY TELEMETRY</div>
+          <div class="status-row"><span>Buoy Station 46029</span><span class="badge badge-info">TRANSMITTING</span></div>
+          <div class="status-row"><span>Sea Surface Temp</span><strong>11.4°C</strong></div>
+          <div class="status-row"><span>Dominant Wave Period</span><strong>9.2 s</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: PIPELINES -->
+    <section id="tab-pipelines" class="tab-pane">
+      <div class="card col-12">
+        <div class="card-title">PIPELINE EXECUTION & STAGE TRACKER</div>
+        <div id="full-pipelines-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB: EVENTS -->
+    <section id="tab-events" class="tab-pane">
+      <div class="card col-12">
+        <div class="card-title">PERSISTED EVENT LOG STREAM (SQLite)</div>
+        <div class="event-feed" id="full-events-feed" style="max-height: 600px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB: CORRELATION -->
+    <section id="tab-correlation" class="tab-pane">
+      <div class="card col-12">
+        <div class="card-title">END-TO-END CORRELATION TRACE VIEWER</div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+          Trace all causal activity (events, jobs, commands) linked to an operational correlation ID.
+        </p>
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+          <input type="text" id="corr-input" placeholder="Enter Correlation ID (e.g. corr_abc12345)" style="flex: 1; background: var(--bg-secondary); border: 1px solid var(--border-bright); color: #fff; padding: 8px 12px; border-radius: 4px; font-family: var(--font-mono);">
+          <button class="btn-command" onclick="inspectCorrelation()">Inspect Trace</button>
+        </div>
+        <div id="correlation-results-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB: HISTORY -->
+    <section id="tab-history" class="tab-pane">
+      <div class="dashboard-grid">
+        <div class="card col-6">
+          <div class="card-title">COMMAND EXECUTION HISTORY</div>
+          <div id="commands-history-list" style="max-height: 500px; overflow-y: auto;"></div>
+        </div>
+        <div class="card col-6">
+          <div class="card-title">HEALTH SNAPSHOTS TIMELINE</div>
+          <div id="health-history-list" style="max-height: 500px; overflow-y: auto;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
